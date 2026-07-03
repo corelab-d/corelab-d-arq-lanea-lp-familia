@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="LANEA Living Spaces — Departamentos familiares de lujo en Av. Bonampak, Cancún. El hogar donde tu familia da el siguiente paso.">
+<meta property="og:title" content="LANEA — El hogar donde tu familia crece">
+<meta property="og:description" content="2 y 3 recámaras en Av. Bonampak. A pasos de Monteverde School y Hospital Galenia.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1560185007-cde436f6a4d0?w=1200">
+<title>LANEA Living Spaces — Para tu familia · Av. Bonampak, Cancún</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Noto+Serif+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#103642;
+  --primary-dark:#0a2530;
+  --primary-light:#1a4d5e;
+  --accent:#5CAFB6;
+  --accent-warm:#D2DFD8;
+  --warm-gray:#E2DFDB;
+  --sage:#D2DFD8;
+  --mid-gray:#636569;
+  --charcoal:#2C2A26;
+  --bg:#f9f7f5;
+  --bg-sage:#f3f7f5;
+  --white:#ffffff;
+  --font-head:'Montserrat',sans-serif;
+  --font-serif:'Noto Serif Display',serif;
+  --section-pad:clamp(52px,7.5vw,104px);
+  --container:1200px;
+  --radius:4px;
+  --transition:.3s ease;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-head);background:var(--bg);color:var(--charcoal);line-height:1.6;overflow-x:hidden;}
+img{display:block;width:100%;height:100%;object-fit:cover;}
+a{text-decoration:none;color:inherit;}
+.container{max-width:var(--container);margin:0 auto;padding:0 clamp(20px,5vw,48px);}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--primary);color:var(--white);padding:15px 34px;font-family:var(--font-head);font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border:none;cursor:pointer;transition:var(--transition);border-radius:var(--radius);}
+.btn-primary:hover{background:var(--accent);transform:translateY(-2px);}
+.btn-accent{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--white);padding:15px 34px;font-family:var(--font-head);font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border:none;cursor:pointer;transition:var(--transition);border-radius:var(--radius);}
+.btn-accent:hover{background:var(--primary);transform:translateY(-2px);}
+.btn-outline-dark{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--primary);padding:14px 32px;font-family:var(--font-head);font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;border:1.5px solid var(--primary);cursor:pointer;transition:var(--transition);border-radius:var(--radius);}
+.btn-outline-dark:hover{background:var(--primary);color:var(--white);}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;display:block;}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease;}
+.reveal.visible{opacity:1;transform:none;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:18px 0;transition:var(--transition);}
+nav.scrolled{background:rgba(255,255,255,.97);backdrop-filter:blur(10px);padding:12px 0;box-shadow:0 1px 16px rgba(0,0,0,.08);}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;}
+.nav-logo{display:flex;flex-direction:column;gap:1px;}
+.nav-logo-name{font-size:20px;font-weight:700;letter-spacing:.14em;color:var(--white);transition:var(--transition);}
+.nav-logo-sub{font-size:8px;font-weight:500;letter-spacing:.22em;color:var(--accent);text-transform:uppercase;transition:var(--transition);}
+nav.scrolled .nav-logo-name{color:var(--primary);}
+.nav-cta{display:none;}
+@media(min-width:768px){.nav-cta{display:flex;}}
+nav.scrolled .btn-outline-nav{color:var(--primary);border-color:var(--primary);}
+.btn-outline-nav{display:inline-flex;align-items:center;padding:9px 20px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border:1.5px solid rgba(255,255,255,.7);color:var(--white);background:transparent;cursor:pointer;border-radius:var(--radius);transition:var(--transition);}
+.btn-outline-nav:hover{background:var(--accent);border-color:var(--accent);color:var(--white);}
+.hamburger{background:none;border:1.5px solid rgba(255,255,255,.5);width:38px;height:38px;border-radius:var(--radius);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;transition:var(--transition);}
+nav.scrolled .hamburger{border-color:rgba(16,54,66,.4);}
+nav.scrolled .hamburger span{background:var(--primary);}
+.hamburger span{display:block;width:18px;height:1.5px;background:var(--white);transition:var(--transition);}
+.hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+@media(min-width:768px){.hamburger{display:none;}}
+.mobile-menu{position:fixed;top:0;left:0;right:0;bottom:0;background:var(--white);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;transform:translateX(100%);transition:transform .4s cubic-bezier(.4,0,.2,1);}
+.mobile-menu.open{transform:none;}
+.mobile-menu a{font-size:22px;font-weight:600;color:var(--primary);letter-spacing:.04em;}
+
+/* HERO */
+.hero{position:relative;height:100svh;min-height:640px;display:flex;align-items:center;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;}
+.hero-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(10,37,48,.87) 0%,rgba(10,37,48,.65) 50%,rgba(10,37,48,.2) 100%);}
+.hero-content{position:relative;z-index:1;max-width:720px;}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(92,175,182,.2);border:1px solid rgba(92,175,182,.4);color:var(--accent);padding:6px 14px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:20px;}
+.hero h1{font-size:clamp(32px,5vw,62px);font-weight:700;color:var(--white);line-height:1.1;margin-bottom:18px;letter-spacing:-.02em;}
+.hero h1 .serif{font-family:var(--font-serif);font-weight:400;font-style:italic;color:var(--accent);}
+.hero-sub{font-size:clamp(14px,1.7vw,17px);color:rgba(255,255,255,.8);max-width:540px;margin-bottom:36px;line-height:1.75;font-weight:400;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;}
+.hero-scroll{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;color:rgba(255,255,255,.5);font-size:10px;letter-spacing:.12em;text-transform:uppercase;}
+.hero-scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,rgba(255,255,255,.3),transparent);}
+
+/* FAMILIA HERO STATS */
+.hero-stats{position:absolute;bottom:0;right:0;background:var(--accent);padding:20px 32px;display:none;}
+@media(min-width:1024px){.hero-stats{display:flex;gap:32px;}}
+.hero-stat{text-align:center;}
+.hero-stat-n{font-size:26px;font-weight:700;color:var(--white);}
+.hero-stat-l{font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.75);}
+
+/* PROBLEM-SOLUTION */
+.ps-section{padding:var(--section-pad) 0;background:var(--bg-sage);}
+.ps-grid{display:grid;gap:40px;}
+@media(min-width:1024px){.ps-grid{grid-template-columns:1fr 1fr;align-items:center;gap:80px;}}
+.ps-left h2{font-size:clamp(26px,3.5vw,42px);font-weight:700;color:var(--primary);line-height:1.15;margin-bottom:16px;}
+.ps-left h2 .serif{font-family:var(--font-serif);font-weight:400;font-style:italic;}
+.ps-left p{color:var(--mid-gray);font-size:15px;line-height:1.85;margin-bottom:14px;}
+.ps-img{aspect-ratio:3/4;border-radius:var(--radius);overflow:hidden;}
+@media(min-width:1024px){.ps-img{aspect-ratio:4/5;}}
+
+/* VENTAJAS FAMILIAS */
+.ventajas{padding:var(--section-pad) 0;background:var(--primary);}
+.ventajas-header{text-align:center;margin-bottom:48px;}
+.ventajas-header h2{font-size:clamp(26px,3.5vw,42px);font-weight:700;color:var(--white);margin-bottom:10px;}
+.ventajas-header p{color:rgba(255,255,255,.6);font-size:15px;max-width:500px;margin:0 auto;}
+.ventajas-grid{display:grid;gap:20px;}
+@media(min-width:640px){.ventajas-grid{grid-template-columns:repeat(2,1fr);}}
+@media(min-width:1024px){.ventajas-grid{grid-template-columns:repeat(4,1fr);}}
+.ventaja-card{background:rgba(255,255,255,.06);border:1px solid rgba(92,175,182,.15);padding:28px 22px;border-radius:var(--radius);transition:var(--transition);}
+.ventaja-card:hover{background:rgba(92,175,182,.1);border-color:var(--accent);}
+.ventaja-num{font-size:44px;font-weight:700;color:var(--accent);opacity:.3;line-height:1;margin-bottom:12px;}
+.ventaja-title{font-size:16px;font-weight:700;color:var(--white);margin-bottom:8px;}
+.ventaja-desc{font-size:13px;color:rgba(255,255,255,.6);line-height:1.7;}
+
+/* TIPOLOGIAS FAMILIA */
+.tipos-f{padding:var(--section-pad) 0;background:var(--bg);}
+.tipos-f-header{margin-bottom:44px;}
+.tipos-f-header h2{font-size:clamp(26px,3.5vw,42px);font-weight:700;color:var(--primary);margin-bottom:10px;}
+.tipos-f-header p{color:var(--mid-gray);font-size:15px;max-width:540px;}
+.tipos-f-grid{display:grid;gap:24px;}
+@media(min-width:768px){.tipos-f-grid{grid-template-columns:repeat(2,1fr);}}
+@media(min-width:1024px){.tipos-f-grid{grid-template-columns:1.3fr 1fr 1fr;}}
+.tf-card{border-radius:var(--radius);overflow:hidden;background:var(--white);border:1px solid var(--warm-gray);transition:var(--transition);}
+.tf-card:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 12px 40px rgba(16,54,66,.1);}
+.tf-card.featured{border-color:var(--accent);border-width:2px;}
+.tf-img{aspect-ratio:16/9;overflow:hidden;position:relative;}
+.tf-feat-badge{position:absolute;top:12px;left:12px;background:var(--accent);color:var(--white);padding:4px 10px;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border-radius:20px;}
+.tf-body{padding:22px;}
+.tf-name{font-size:20px;font-weight:700;color:var(--primary);margin-bottom:4px;}
+.tf-area{font-size:13px;color:var(--mid-gray);margin-bottom:14px;}
+.tf-list{list-style:none;margin-bottom:18px;}
+.tf-list li{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--charcoal);padding:4px 0;border-bottom:1px solid var(--warm-gray);}
+.tf-list li:last-child{border-bottom:none;}
+.tf-list li::before{content:'';width:16px;height:2px;background:var(--accent);flex-shrink:0;}
+.tf-price{font-size:12px;color:var(--mid-gray);margin-top:14px;padding-top:14px;border-top:1px solid var(--warm-gray);}
+.tf-price strong{font-size:22px;font-weight:700;color:var(--primary);}
+
+/* ZONA COLEGIOS */
+.zona{padding:var(--section-pad) 0;background:var(--sage);}
+.zona-grid{display:grid;gap:48px;}
+@media(min-width:1024px){.zona-grid{grid-template-columns:1fr 1.1fr;align-items:center;gap:64px;}}
+.zona-img{aspect-ratio:4/3;border-radius:var(--radius);overflow:hidden;}
+.zona h2{font-size:clamp(24px,3vw,38px);font-weight:700;color:var(--primary);margin-bottom:14px;}
+.zona p{color:var(--mid-gray);font-size:15px;line-height:1.85;margin-bottom:24px;}
+.zona-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.zona-card{background:var(--white);padding:14px;border-radius:var(--radius);border:1px solid rgba(92,175,182,.2);}
+.zona-card-title{font-size:12px;font-weight:700;color:var(--primary);margin-bottom:2px;}
+.zona-card-dist{font-size:11px;color:var(--accent);font-weight:600;}
+.zona-card-name{font-size:11px;color:var(--mid-gray);}
+
+/* AMENIDADES FAMILIA */
+.amen-f{padding:var(--section-pad) 0;background:var(--bg);}
+.amen-f-header{text-align:center;margin-bottom:44px;}
+.amen-f-header h2{font-size:clamp(24px,3vw,38px);font-weight:700;color:var(--primary);margin-bottom:8px;}
+.amen-f-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
+@media(min-width:768px){.amen-f-grid{grid-template-columns:repeat(3,1fr);}}
+@media(min-width:1024px){.amen-f-grid{grid-template-columns:repeat(6,1fr);}}
+.amen-f-item{background:var(--bg-sage);border:1px solid var(--sage);padding:20px 14px;border-radius:var(--radius);text-align:center;transition:var(--transition);}
+.amen-f-item:hover{border-color:var(--accent);background:var(--white);}
+.amen-f-icon{font-size:22px;margin-bottom:8px;}
+.amen-f-name{font-size:12px;font-weight:600;color:var(--primary);}
+
+/* TESTIMONIAL */
+.testimonial{padding:var(--section-pad) 0;background:var(--primary-dark);}
+.testimonial-inner{max-width:760px;margin:0 auto;text-align:center;}
+.testi-quote{font-family:var(--font-serif);font-size:clamp(20px,3vw,36px);font-style:italic;color:var(--white);line-height:1.45;margin-bottom:24px;}
+.testi-accent{color:var(--accent);}
+.testi-attr{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.4);}
+
+/* FORM FAMILIA */
+.form-f{padding:var(--section-pad) 0;background:var(--bg-sage);}
+.form-f-grid{display:grid;gap:48px;}
+@media(min-width:1024px){.form-f-grid{grid-template-columns:1fr 1fr;gap:72px;align-items:start;}}
+.form-f-left h2{font-size:clamp(24px,3vw,38px);font-weight:700;color:var(--primary);margin-bottom:14px;line-height:1.2;}
+.form-f-left p{color:var(--mid-gray);font-size:15px;line-height:1.85;margin-bottom:24px;}
+.family-points{display:flex;flex-direction:column;gap:12px;margin-top:20px;}
+.fp{display:flex;align-items:flex-start;gap:12px;font-size:13px;color:var(--charcoal);line-height:1.6;}
+.fp-icon{width:32px;height:32px;background:rgba(92,175,182,.12);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.fp-icon svg{width:16px;height:16px;fill:var(--accent);}
+.form-f-card{background:var(--white);padding:clamp(24px,4vw,40px);border-radius:var(--radius);box-shadow:0 8px 40px rgba(16,54,66,.08);border:1px solid var(--warm-gray);}
+.form-f-title{font-size:18px;font-weight:700;color:var(--primary);margin-bottom:20px;}
+.form-g{margin-bottom:16px;}
+.form-g label{display:block;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--primary);margin-bottom:5px;}
+.form-g input,.form-g select{width:100%;padding:12px 14px;border:1.5px solid var(--warm-gray);border-radius:var(--radius);font-family:var(--font-head);font-size:14px;color:var(--charcoal);background:var(--bg);transition:var(--transition);outline:none;}
+.form-g input:focus,.form-g select:focus{border-color:var(--accent);background:var(--white);}
+.form-g-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.form-f-submit{width:100%;padding:16px;background:var(--accent);color:var(--white);border:none;font-family:var(--font-head);font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border-radius:var(--radius);transition:var(--transition);margin-top:6px;}
+.form-f-submit:hover{background:var(--primary);}
+.form-privacy-f{font-size:11px;color:var(--mid-gray);text-align:center;margin-top:10px;}
+.form-suc{display:none;text-align:center;padding:32px;background:rgba(92,175,182,.08);border:1.5px solid var(--accent);border-radius:var(--radius);}
+.form-suc h3{color:var(--primary);font-size:18px;margin-bottom:6px;}
+.form-suc p{color:var(--mid-gray);font-size:14px;}
+
+/* FOOTER */
+footer{background:var(--primary);padding:36px 0;border-top:1px solid rgba(92,175,182,.12);}
+.foot-inner{display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center;}
+@media(min-width:768px){.foot-inner{flex-direction:row;justify-content:space-between;text-align:left;}}
+.foot-logo{font-size:16px;font-weight:700;letter-spacing:.14em;color:var(--white);}
+.foot-logo span{display:block;font-size:7px;letter-spacing:.22em;color:var(--accent);text-transform:uppercase;margin-top:2px;}
+.foot-info{font-size:12px;color:rgba(255,255,255,.4);line-height:1.7;}
+
+/* WA */
+.wa-btn{position:fixed;bottom:24px;right:24px;z-index:900;width:54px;height:54px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 18px rgba(37,211,102,.4);transition:var(--transition);}
+.wa-btn:hover{transform:scale(1.08);}
+.wa-btn svg{width:26px;height:26px;fill:white;}
+.sticky-mob{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:800;background:var(--primary);padding:10px 16px;gap:8px;}
+@media(min-width:768px){.sticky-mob{display:none;}}
+.sticky-mob a{flex:1;text-align:center;padding:11px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:var(--radius);}
+.sticky-mob .sm1{background:var(--accent);color:white;}
+.sticky-mob .sm2{border:1.5px solid rgba(255,255,255,.35);color:white;}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <span class="nav-logo-name">LANEA</span>
+        <span class="nav-logo-sub">Living Spaces</span>
+      </a>
+      <a href="#formulario-familia" class="btn-outline-nav nav-cta">Solicitar información</a>
+      <button class="hamburger" id="hamburger" aria-label="Menú"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#proyecto-f" onclick="closeM()">El proyecto</a>
+  <a href="#tipologias-f" onclick="closeM()">Tipologías</a>
+  <a href="#zona-f" onclick="closeM()">Zona y colegios</a>
+  <a href="#formulario-familia" onclick="closeM()" style="color:#5CAFB6;">Solicitar información</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <!-- REEMPLAZAR: Render fachada LANEA con contexto familiar / jardín / área común -->
+    <img src="https://images.unsplash.com/photo-1560185007-cde436f6a4d0?w=1920&q=85" alt="LANEA — Hogar familiar" loading="eager">
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-tag">Preventa 2026 · Av. Bonampak, Cancún</div>
+      <h1>El hogar donde<br>tu familia <span class="serif">da el siguiente paso.</span></h1>
+      <p class="hero-sub">Departamentos de 2 y 3 recámaras diseñados para familias que eligen vivir con intención. A pasos de Monteverde School y Hospital Galenia.</p>
+      <div class="hero-btns">
+        <a href="#tipologias-f" class="btn-accent">Ver departamentos familiares</a>
+        <a href="#zona-f" class="btn-outline-dark" style="color:white;border-color:rgba(255,255,255,.6);">Conocer la zona</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="hero-stat-n">300m</div><div class="hero-stat-l">al colegio</div></div>
+    <div class="hero-stat"><div class="hero-stat-n">400m</div><div class="hero-stat-l">al hospital</div></div>
+    <div class="hero-stat"><div class="hero-stat-n">96</div><div class="hero-stat-l">departamentos</div></div>
+  </div>
+</section>
+
+<!-- PROBLEMA / SOLUCIÓN -->
+<section class="ps-section" id="proyecto-f">
+  <div class="container">
+    <div class="ps-grid">
+      <div class="reveal">
+        <span class="eyebrow">¿Por qué LANEA?</span>
+        <h2 class="ps-left">Tu familia merece más que un <span class="serif">buen departamento.</span></h2>
+        <p class="ps-left">Cancún tiene muchos desarrollos. La mayoría están diseñados para turistas o inversionistas que nunca van a vivir ahí. Tú no buscas eso.</p>
+        <p class="ps-left">LANEA nació para familias reales: espacios generosos, vecinos que también viven aquí, amenidades que tienen sentido para el día a día — no para la foto del portafolio.</p>
+        <p class="ps-left">Seguridad 24/7, áreas para niños, gym, alberca en rooftop y a 300 m del mejor colegio internacional de Cancún. Eso es LANEA.</p>
+        <div style="margin-top:28px;"><a href="#formulario-familia" class="btn-primary">Quiero conocer más</a></div>
+      </div>
+      <div class="ps-img reveal">
+        <!-- REEMPLAZAR: Render sala-comedor familiar LANEA o área de amenidades -->
+        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800&q=85" alt="Interior familiar LANEA" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VENTAJAS PARA LA FAMILIA -->
+<section class="ventajas">
+  <div class="container">
+    <div class="ventajas-header reveal">
+      <span class="eyebrow" style="color:var(--accent);">Por qué las familias eligen LANEA</span>
+      <h2>Cuatro razones que hacen la diferencia</h2>
+      <p>No son promesas. Son las razones concretas por las que LANEA es el hogar que tu familia merece.</p>
+    </div>
+    <div class="ventajas-grid">
+      <div class="ventaja-card reveal">
+        <div class="ventaja-num">01</div>
+        <div class="ventaja-title">Colegio a 300 m</div>
+        <div class="ventaja-desc">Monteverde International School a pie desde tu puerta. La logística escolar más fácil de Cancún.</div>
+      </div>
+      <div class="ventaja-card reveal">
+        <div class="ventaja-num">02</div>
+        <div class="ventaja-title">Hospital privado a 400 m</div>
+        <div class="ventaja-desc">Hospital Galenia y Hospiten en radio inmediato. Tranquilidad de verdad para tu familia.</div>
+      </div>
+      <div class="ventaja-card reveal">
+        <div class="ventaja-num">03</div>
+        <div class="ventaja-title">Comunidad residencial</div>
+        <div class="ventaja-desc">No es un hotel ni un Airbnb. Es una comunidad de familias y profesionistas que eligen vivir aquí.</div>
+      </div>
+      <div class="ventaja-card reveal">
+        <div class="ventaja-num">04</div>
+        <div class="ventaja-title">Patrimonio real</div>
+        <div class="ventaja-desc">Plusvalía 7–10% anual en el corredor de mayor crecimiento de Cancún. Tu compra más inteligente.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIPOLOGÍAS FAMILIARES -->
+<section class="tipos-f" id="tipologias-f">
+  <div class="container">
+    <div class="tipos-f-header reveal">
+      <span class="eyebrow">Tipologías</span>
+      <h2>Espacios diseñados para vivir</h2>
+      <p>Dos y tres recámaras generosas, cocinas abiertas y terrazas con vista a la laguna. Así se vive en LANEA.</p>
+    </div>
+    <div class="tipos-f-grid">
+      <div class="tf-card featured reveal">
+        <div class="tf-img">
+          <!-- REEMPLAZAR: Render sala 3 recámaras LANEA -->
+          <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?w=800&q=85" alt="3 Recámaras LANEA" loading="lazy">
+          <div class="tf-feat-badge">Ideal para familias</div>
+        </div>
+        <div class="tf-body">
+          <div class="tf-name">3 Recámaras</div>
+          <div class="tf-area">100–130 m² · Terraza privada</div>
+          <ul class="tf-list">
+            <li>Rec. principal con walk-in closet</li>
+            <li>2 recámaras secundarias amplias</li>
+            <li>2.5 baños completos</li>
+            <li>Cocina abierta al comedor</li>
+            <li>Terraza con vista a laguna</li>
+            <li>2 cajones de estacionamiento</li>
+          </ul>
+          <div class="tf-price">Desde <strong>$7,500,000</strong> MXN</div>
+        </div>
+      </div>
+      <div class="tf-card reveal">
+        <div class="tf-img">
+          <!-- REEMPLAZAR: Render recámara principal LANEA -->
+          <img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=700&q=80" alt="2 Recámaras LANEA" loading="lazy">
+        </div>
+        <div class="tf-body">
+          <div class="tf-name">2 Recámaras</div>
+          <div class="tf-area">78–91 m²</div>
+          <ul class="tf-list">
+            <li>Rec. principal con closet</li>
+            <li>Recámara secundaria</li>
+            <li>2 baños completos</li>
+            <li>Cocina integral</li>
+            <li>1 cajón de estacionamiento</li>
+          </ul>
+          <div class="tf-price">Desde <strong>$5,000,000</strong> MXN</div>
+        </div>
+      </div>
+      <div class="tf-card reveal">
+        <div class="tf-img">
+          <!-- REEMPLAZAR: Render terraza / rooftop LANEA -->
+          <img src="https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?w=700&q=80" alt="Penthouse LANEA" loading="lazy">
+        </div>
+        <div class="tf-body">
+          <div class="tf-name">Penthouse</div>
+          <div class="tf-area">140–177 m² · Terraza XXL</div>
+          <ul class="tf-list">
+            <li>3 recámaras + área flex</li>
+            <li>3.5 baños</li>
+            <li>Terraza privada con jacuzzi</li>
+            <li>2 cajones de estacionamiento</li>
+          </ul>
+          <div class="tf-price">Desde <strong>$10,000,000</strong> MXN</div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:40px;">
+      <a href="#formulario-familia" class="btn-accent">Solicitar planos y lista de precios</a>
+    </div>
+  </div>
+</section>
+
+<!-- ZONA Y COLEGIOS -->
+<section class="zona" id="zona-f">
+  <div class="container">
+    <div class="zona-grid">
+      <div class="zona-img reveal">
+        <!-- REEMPLAZAR: Foto aérea zona Bonampak o imagen de colegio cercano -->
+        <img src="https://images.unsplash.com/photo-1562774053-701939374585?w=800&q=85" alt="Zona Bonampak Cancún" loading="lazy">
+      </div>
+      <div class="reveal">
+        <span class="eyebrow">La zona que importa</span>
+        <h2>Todo lo que tu familia necesita, a minutos de casa.</h2>
+        <p>Av. Bonampak concentra la mayor densidad de servicios de alta calidad de Cancún. No tendrás que elegir entre ubicación y calidad de vida.</p>
+        <div class="zona-cards">
+          <div class="zona-card">
+            <div class="zona-card-title">Educación</div>
+            <div class="zona-card-dist">300 m</div>
+            <div class="zona-card-name">Monteverde Int'l School</div>
+          </div>
+          <div class="zona-card">
+            <div class="zona-card-title">Salud</div>
+            <div class="zona-card-dist">400 m</div>
+            <div class="zona-card-name">Hospital Galenia</div>
+          </div>
+          <div class="zona-card">
+            <div class="zona-card-title">Salud alt.</div>
+            <div class="zona-card-dist">800 m</div>
+            <div class="zona-card-name">Hospiten Cancún</div>
+          </div>
+          <div class="zona-card">
+            <div class="zona-card-title">Compras</div>
+            <div class="zona-card-dist">500 m</div>
+            <div class="zona-card-name">Malecón Américas</div>
+          </div>
+          <div class="zona-card">
+            <div class="zona-card-title">Centro comercial</div>
+            <div class="zona-card-dist">1 km</div>
+            <div class="zona-card-name">Puerto Cancún Marina</div>
+          </div>
+          <div class="zona-card">
+            <div class="zona-card-title">Aeropuerto</div>
+            <div class="zona-card-dist">18 min</div>
+            <div class="zona-card-name">CUN Internacional</div>
+          </div>
+        </div>
+        <div style="margin-top:24px;">
+          <a href="#formulario-familia" class="btn-primary">Agendar recorrido →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AMENIDADES -->
+<section class="amen-f">
+  <div class="container">
+    <div class="amen-f-header reveal">
+      <span class="eyebrow">Amenidades</span>
+      <h2>Un desarrollo que tiene sentido para el día a día</h2>
+    </div>
+    <div class="amen-f-grid">
+      <div class="amen-f-item reveal"><div class="amen-f-icon">🏊</div><div class="amen-f-name">Alberca rooftop</div></div>
+      <div class="amen-f-item reveal"><div class="amen-f-icon">🏋️</div><div class="amen-f-name">Gimnasio completo</div></div>
+      <div class="amen-f-item reveal"><div class="amen-f-icon">🌿</div><div class="amen-f-name">Roof garden</div></div>
+      <div class="amen-f-item reveal"><div class="amen-f-icon">🔒</div><div class="amen-f-name">Seguridad 24/7</div></div>
+      <div class="amen-f-item reveal"><div class="amen-f-icon">🚗</div><div class="amen-f-name">Estac. visitas</div></div>
+      <div class="amen-f-item reveal"><div class="amen-f-icon">🎭</div><div class="amen-f-name">Salón de eventos</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="testimonial">
+  <div class="container">
+    <div class="testimonial-inner reveal">
+      <p class="testi-quote">"En tu terraza... ahí empieza <span class="testi-accent">tu horizonte.</span>"</p>
+      <p class="testi-attr">— LANEA Living Spaces · Av. Bonampak, Cancún</p>
+    </div>
+  </div>
+</section>
+
+<!-- FORMULARIO -->
+<section class="form-f" id="formulario-familia">
+  <div class="container">
+    <div class="form-f-grid">
+      <div class="reveal">
+        <span class="eyebrow">Un paso más</span>
+        <h2 class="form-f-left">Agenda una cita y<br>ve tu futuro hogar.</h2>
+        <p class="form-f-left">Nuestros asesores familiares están disponibles para mostrarte las tipologías disponibles, condiciones de preventa y opciones de financiamiento.</p>
+        <div class="family-points">
+          <div class="fp"><div class="fp-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><div>Un asesor te contacta en menos de 5 minutos por WhatsApp.</div></div>
+          <div class="fp"><div class="fp-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><div>Recorrido virtual o presencial del desarrollo y la zona.</div></div>
+          <div class="fp"><div class="fp-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><div>Simulador hipotecario sin compromiso incluido.</div></div>
+          <div class="fp"><div class="fp-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><div>Precios de preventa activos hoy. Sin cargos ocultos.</div></div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="form-f-card">
+          <p class="form-f-title">Solicitar información sin compromiso</p>
+          <!-- INTEGRACIÓN: Formspree, Make/Zapier, o EmailJS -->
+          <form id="familyForm" onsubmit="submitFam(event)">
+            <div class="form-g">
+              <label>Nombre completo</label>
+              <input type="text" name="nombre" placeholder="Tu nombre" required>
+            </div>
+            <div class="form-g-row">
+              <div class="form-g">
+                <label>Teléfono (WhatsApp)</label>
+                <input type="tel" name="telefono" placeholder="+52 998 000 0000" required>
+              </div>
+              <div class="form-g">
+                <label>Email</label>
+                <input type="email" name="email" placeholder="tu@correo.com" required>
+              </div>
+            </div>
+            <div class="form-g">
+              <label>Tipo de departamento</label>
+              <select name="tipo" required>
+                <option value="">¿Cuántas recámaras necesita tu familia?</option>
+                <option>2 recámaras (78–91 m²) — desde $5 MDP</option>
+                <option>3 recámaras (100–130 m²) — desde $7.5 MDP</option>
+                <option>Penthouse (140–177 m²) — desde $10 MDP</option>
+              </select>
+            </div>
+            <div class="form-g">
+              <label>¿Cuándo planeas comprar?</label>
+              <select name="plazo">
+                <option value="">Selecciona una opción</option>
+                <option>3–6 meses</option>
+                <option>6–12 meses</option>
+                <option>Más de 1 año</option>
+              </select>
+            </div>
+            <button type="submit" class="form-f-submit" id="famBtn">Ver departamentos disponibles →</button>
+            <p class="form-privacy-f">Al enviar, aceptas nuestra <a href="#" style="color:var(--accent);">política de privacidad</a>.</p>
+          </form>
+          <div class="form-suc" id="famSuc">
+            <h3>¡Perfecto! Ya casi ves tu nuevo hogar.</h3>
+            <p>Un asesor LANEA te escribirá por WhatsApp en los próximos 5 minutos con la información de los departamentos familiares disponibles.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot-inner">
+      <div class="foot-logo">LANEA<span>Living Spaces</span></div>
+      <div class="foot-info">Av. Bonampak, Lt. 4, Mz. 2, SPMZ 8, Benito Juárez, Cancún, Q.R. 77504<br><!-- REEMPLAZAR: datos de contacto --> info@lanea.mx · +52 998 000 0000</div>
+      <div class="foot-info">© 2026 LANEA Living Spaces.</div>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-btn" href="https://wa.me/529980000000?text=Hola,%20me%20interesa%20un%20departamento%20familiar%20en%20LANEA" target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+<div class="sticky-mob" id="stickM">
+  <a href="#formulario-familia" class="sm1">Ver departamentos</a>
+  <a href="https://wa.me/529980000000" target="_blank" class="sm2">WhatsApp</a>
+</div>
+
+<script>
+const nav=document.getElementById('navbar'),hbg=document.getElementById('hamburger'),mob=document.getElementById('mobileMenu');
+window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>80);});
+hbg.addEventListener('click',()=>{hbg.classList.toggle('open');mob.classList.toggle('open');document.body.style.overflow=mob.classList.contains('open')?'hidden':'';});
+function closeM(){hbg.classList.remove('open');mob.classList.remove('open');document.body.style.overflow='';}
+const revs=document.querySelectorAll('.reveal');
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});},{threshold:.1});
+revs.forEach(el=>obs.observe(el));
+const fObs=new IntersectionObserver(entries=>{const s=document.getElementById('stickM');s.style.display=entries[0].isIntersecting?'none':'flex';});
+fObs.observe(document.getElementById('formulario-familia'));
+function submitFam(e){
+  e.preventDefault();
+  const btn=document.getElementById('famBtn');
+  btn.textContent='Enviando...';btn.disabled=true;
+  setTimeout(()=>{document.getElementById('familyForm').style.display='none';document.getElementById('famSuc').style.display='block';},1500);
+}
+</script>
+</body>
+</html>
